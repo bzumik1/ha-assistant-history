@@ -1,0 +1,118 @@
+rules:
+  # Bronze
+  action-setup:
+    status: exempt
+    comment: The integration does not register actions.
+  appropriate-polling:
+    status: exempt
+    comment: The integration does not poll. It reads the database when the assistant asks.
+  brands: done
+  common-modules: done
+  config-flow: done
+  config-flow-test-coverage: done
+  dependency-transparency:
+    status: exempt
+    comment: The integration has no external requirements.
+  docs-actions:
+    status: exempt
+    comment: The integration does not register actions.
+  docs-conditions:
+    status: exempt
+    comment: The integration does not provide conditions.
+  docs-high-level-description: done
+  docs-installation-instructions: done
+  docs-removal-instructions: done
+  docs-triggers:
+    status: exempt
+    comment: The integration does not provide triggers.
+  entity-event-setup:
+    status: exempt
+    comment: The integration has no entities.
+  entity-unique-id:
+    status: exempt
+    comment: The integration has no entities.
+  has-entity-name:
+    status: exempt
+    comment: The integration has no entities.
+  runtime-data: done
+  test-before-configure: done
+  test-before-setup: done
+  unique-config-entry: done
+
+  # Silver
+  action-exceptions:
+    status: exempt
+    comment: The integration does not register actions.
+  config-entry-unloading: done
+  docs-configuration-parameters: done
+  docs-installation-parameters: done
+  entity-unavailable:
+    status: exempt
+    comment: The integration has no entities.
+  integration-owner: done
+  log-when-unavailable:
+    status: exempt
+    comment: The integration reads the local database and does not connect to a service.
+  parallel-updates:
+    status: exempt
+    comment: The integration has no entities.
+  reauthentication-flow:
+    status: exempt
+    comment: The integration does not require authentication.
+  test-coverage: done
+
+  # Gold
+  devices:
+    status: exempt
+    comment: The integration has no devices.
+  diagnostics: done
+  discovery:
+    status: exempt
+    comment: The integration does not represent a device or service that can be discovered.
+  discovery-update-info:
+    status: exempt
+    comment: The integration does not represent a device or service that can be discovered.
+  docs-data-update: done
+  docs-examples: done
+  docs-known-limitations: done
+  docs-supported-devices:
+    status: exempt
+    comment: The integration does not support devices.
+  docs-supported-functions: done
+  docs-troubleshooting: done
+  docs-use-cases: done
+  dynamic-devices:
+    status: exempt
+    comment: The integration has no devices.
+  entity-category:
+    status: exempt
+    comment: The integration has no entities.
+  entity-device-class:
+    status: exempt
+    comment: The integration has no entities.
+  entity-disabled-by-default:
+    status: exempt
+    comment: The integration has no entities.
+  entity-translations:
+    status: exempt
+    comment: The integration has no entities.
+  exception-translations: done
+  icon-translations:
+    status: exempt
+    comment: The integration has no entities and no actions.
+  reconfiguration-flow:
+    status: exempt
+    comment: The setup has no settings; the options can be changed at any time.
+  repair-issues: done
+  stale-devices:
+    status: exempt
+    comment: The integration has no devices.
+
+  # Platinum
+  async-dependency:
+    status: exempt
+    comment: The integration has no external requirements.
+  inject-websession:
+    status: exempt
+    comment: The integration does not make web requests.
+  strict-typing: done
