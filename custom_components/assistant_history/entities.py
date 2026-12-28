@@ -17,10 +17,12 @@ from homeassistant.helpers import (
     floor_registry as fr,
     intent,
 )
+from homeassistant.util import dt as dt_util
 
 from .const import MAX_SUGGESTIONS
 
-OCCURRENCE_DOMAINS = {"button", "event", "input_button", "scene"}
+OCCURRENCE_DOMAINS = {"button", "event", "image", "input_button", "scene"}
+PICTURE_DOMAINS = {"camera", "image"}
 NUMBER_DOMAINS = {"counter", "input_number", "number"}
 STATISTIC_DOMAIN = "statistic"
 WORD = re.compile(r"\w+")
@@ -61,6 +63,11 @@ class Target:
     translation_key: str | None = None
     unit: str | None = None
     live: State | None = None
+
+    @property
+    def is_picture(self) -> bool:
+        """Return whether the state is only the time of the last picture."""
+        return self.kind is Kind.OCCURRENCE and self.domain in PICTURE_DOMAINS
 
 
 @dataclass(frozen=True, slots=True)
@@ -120,7 +127,11 @@ def async_find_targets(
             _suggest_names(allowed or targets, wanted.name),
         )
     if wanted.is_general:
-        allowed = [target for target in allowed if target.kind is not Kind.NUMBER]
+        allowed = [
+            target
+            for target in allowed
+            if target.kind is not Kind.NUMBER and not target.is_picture
+        ]
     if not allowed:
         raise NotFoundError(
             "Nothing exposed to you fits. Try other or fewer filters.",
@@ -170,7 +181,9 @@ def _create_target(hass: HomeAssistant, state: State) -> Target:
 
 def _kind_of(state: State) -> Kind:
     """Return what the state of an entity means."""
-    if state.domain in OCCURRENCE_DOMAINS:
+    if state.domain in OCCURRENCE_DOMAINS or (
+        state.domain in PICTURE_DOMAINS and dt_util.parse_datetime(state.state)
+    ):
         return Kind.OCCURRENCE
     if state.domain in NUMBER_DOMAINS or (
         state.domain == "sensor"

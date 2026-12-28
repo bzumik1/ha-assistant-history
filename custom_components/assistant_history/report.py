@@ -48,6 +48,7 @@ NOT_RECORDED = "Home Assistant does not record the history of this entity."
 TOO_OLD = "Home Assistant no longer has records of that time."
 NO_DATA = "There are no records of that time."
 NO_ATTRIBUTE = "This entity has no records of the attribute."
+ONLY_PICTURES = "Only the times when its picture changed."
 
 
 class Report:
@@ -201,6 +202,8 @@ class Report:
         ]
         if not history.occurrences:
             entity["note"] = self._explain_nothing(history)
+        elif history.target.is_picture:
+            entity["note"] = ONLY_PICTURES
 
     def _add_numbers(self, entity: dict[str, Any], history: History) -> None:
         """Describe the numbers of a span."""

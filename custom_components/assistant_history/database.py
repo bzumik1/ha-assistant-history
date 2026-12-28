@@ -142,8 +142,9 @@ def read_occurrences(
         states.append(live)
     found: dict[str, Occurrence] = {}
     for state in states:
-        if (at := dt_util.parse_datetime(state.state)) is None:
+        if (moment := dt_util.parse_datetime(state.state)) is None:
             continue
+        at = dt_util.as_utc(moment)
         if span.start <= at <= span.end:
             kind = state.attributes.get("event_type")
             found[state.state] = Occurrence(at.timestamp(), kind)

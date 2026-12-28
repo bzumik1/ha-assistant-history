@@ -578,6 +578,45 @@ async def test_things_that_happen(
     assert only(await ask(hass, name="Siren"))["last_times"] == []
 
 
+async def test_pictures(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> None:
+    """Test a map and a snapshot, whose states are the times of their pictures."""
+    await play(
+        hass,
+        freezer,
+        [
+            ("27 07:31", "camera.map", "2026-12-27 07:31:00"),
+            ("28 09:25", "camera.map", "2026-12-28 09:25:05"),
+        ],
+        attributes={"friendly_name": "Robot map"},
+    )
+    await play(
+        hass,
+        freezer,
+        [("28 08:00", "image.visitor", "2026-12-28T07:00:00+00:00")],
+        attributes={"friendly_name": "Visitor"},
+    )
+    await play(
+        hass,
+        freezer,
+        [
+            ("26 08:00", "camera.door", "idle"),
+            ("28 10:00", "camera.door", "recording"),
+        ],
+        attributes={"friendly_name": "Door"},
+    )
+    entity = only(await ask(hass, name="Robot map"))
+    assert entity["times"] == 2
+    assert entity["last_times"] == [
+        {"at": "today 09:25"},
+        {"at": "yesterday 07:31"},
+    ]
+    assert entity["note"] == "Only the times when its picture changed."
+    entity = only(await ask(hass, name="Visitor", period="yesterday"))
+    assert (entity["times"], entity["note"]) == (0, "Never.")
+
+    assert only(await ask(hass))["name"] == "Door"
+
+
 async def test_times_as_states(
     hass: HomeAssistant, freezer: FrozenDateTimeFactory
 ) -> None:
