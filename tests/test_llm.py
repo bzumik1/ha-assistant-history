@@ -610,11 +610,20 @@ async def test_pictures(hass: HomeAssistant, freezer: FrozenDateTimeFactory) -> 
         {"at": "today 09:25"},
         {"at": "yesterday 07:31"},
     ]
-    assert entity["note"] == "Only the times when its picture changed."
+    assert entity["note"].startswith("Only the times when its picture changed.")
     entity = only(await ask(hass, name="Visitor", period="yesterday"))
     assert (entity["times"], entity["note"]) == (0, "Never.")
 
     assert only(await ask(hass))["name"] == "Door"
+
+    await play(
+        hass,
+        freezer,
+        [("27 08:00", "sensor.robot_error", "none")],
+        attributes={"friendly_name": "Robot error"},
+    )
+    assert only(await ask(hass, name="Robot"))["name"] == "Robot error"
+    assert only(await ask(hass, name="Robot map"))["name"] == "Robot map"
 
 
 async def test_times_as_states(

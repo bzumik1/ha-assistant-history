@@ -48,7 +48,9 @@ NOT_RECORDED = "Home Assistant does not record the history of this entity."
 TOO_OLD = "Home Assistant no longer has records of that time."
 NO_DATA = "There are no records of that time."
 NO_ATTRIBUTE = "This entity has no records of the attribute."
-ONLY_PICTURES = "Only the times when its picture changed."
+ONLY_PICTURES = (
+    "Only the times when its picture changed. It does not say what the device did."
+)
 
 
 class Report:

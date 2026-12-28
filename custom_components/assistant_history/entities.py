@@ -121,7 +121,7 @@ def async_find_targets(
     if wanted.name is not None:
         for candidates in (allowed, in_place, targets):
             if found := _find_name(candidates, wanted.name):
-                return found
+                return [one for one in found if not one.is_picture] or found
         raise NotFoundError(
             f"Nothing exposed to you is called {wanted.name}.",
             _suggest_names(allowed or targets, wanted.name),
