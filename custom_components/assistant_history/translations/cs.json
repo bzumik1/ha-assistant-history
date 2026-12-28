@@ -1,0 +1,46 @@
+{
+    "config": {
+        "abort": {
+            "single_instance_allowed": "Historie pro asistenta už je nastavená."
+        },
+        "error": {
+            "migration_in_progress": "Home Assistant právě převádí databázi na novou verzi. Počkejte, až skončí, a zkuste to znovu."
+        },
+        "step": {
+            "user": {
+                "title": "Zpřístupnit asistentovi historii",
+                "description": "Hlasový asistent bude odpovídat na otázky o tom, co se doma dělo, například kdy byla naposledy otevřená garáž nebo jak teplo bylo v noci. Vidí jen entity, které má zpřístupněné, a nic nemůže změnit. V nastavení jeho konverzačního agenta musí být v části **Nástroje AI** vybrané **Ovládání zařízení**.",
+                "submit": "Zapnout historii"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Možnosti",
+                "data": {
+                    "causes": "Říkat, kdo nebo co změnu způsobilo",
+                    "statistics": "Další statistiky"
+                },
+                "data_description": {
+                    "causes": "Asistent dokáže říct, která osoba, automatizace nebo skript něco změnily. Zeptat se může každý, kdo s asistentem mluví.",
+                    "statistics": "Statistiky bez entity, například od dodavatele energie, do kterých se asistent může také podívat. Statistiky entit sem nepatří, protože asistent vidí všechny entity, které má zpřístupněné."
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "migration_in_progress": {
+            "message": "Home Assistant právě převádí databázi na novou verzi."
+        },
+        "not_loaded": {
+            "message": "Historie není dostupná, protože integrace Historie pro asistenta není načtená."
+        }
+    },
+    "issues": {
+        "missing_statistics": {
+            "title": "Statistiky vybrané pro asistenta už neexistují",
+            "description": "Asistent se nemůže podívat do těchto statistik, protože je Home Assistant už nemá: {statistics}\n\nOtevřete možnosti integrace Historie pro asistenta a odeberte je, nebo vyberte jiné."
+        }
+    }
+}

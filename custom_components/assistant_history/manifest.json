@@ -1,0 +1,26 @@
+{
+  "domain": "assistant_history",
+  "name": "Assistant History",
+  "after_dependencies": [
+    "logbook"
+  ],
+  "categories": [
+    "ai_voice.voice_assistants"
+  ],
+  "codeowners": [
+    "@bzumik1"
+  ],
+  "config_flow": true,
+  "dependencies": [
+    "conversation",
+    "recorder"
+  ],
+  "documentation": "https://github.com/bzumik1/ha-assistant-history",
+  "integration_type": "service",
+  "iot_class": "calculated",
+  "issue_tracker": "https://github.com/bzumik1/ha-assistant-history/issues",
+  "quality_scale": "platinum",
+  "requirements": [],
+  "single_config_entry": true,
+  "version": "0.1.0"
+}

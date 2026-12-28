@@ -1,0 +1,46 @@
+{
+    "config": {
+        "abort": {
+            "single_instance_allowed": "Assistant History is already configured."
+        },
+        "error": {
+            "migration_in_progress": "Home Assistant is upgrading its database. Wait until it is done and try again."
+        },
+        "step": {
+            "user": {
+                "title": "Let the assistant look into the history",
+                "description": "Your voice assistant will answer questions about the past of your home, such as when the garage was last open or how warm it was at night. It only sees entities that are exposed to it, and it cannot change anything. It needs **Device control** selected under **AI tools** in the settings of its conversation agent.",
+                "submit": "Turn on the history"
+            }
+        }
+    },
+    "options": {
+        "step": {
+            "init": {
+                "title": "Options",
+                "data": {
+                    "causes": "Say who or what caused a change",
+                    "statistics": "Additional statistics"
+                },
+                "data_description": {
+                    "causes": "The assistant can say which person, automation or script changed something. Everyone who talks to the assistant can ask for it.",
+                    "statistics": "Statistics without an entity, such as those of an energy supplier, that the assistant can look into as well. Statistics of entities are not needed here, because the assistant sees all entities that are exposed to it."
+                }
+            }
+        }
+    },
+    "exceptions": {
+        "migration_in_progress": {
+            "message": "Home Assistant is upgrading its database."
+        },
+        "not_loaded": {
+            "message": "The history is not available, because the Assistant History integration is not loaded."
+        }
+    },
+    "issues": {
+        "missing_statistics": {
+            "title": "Statistics chosen for the assistant no longer exist",
+            "description": "The assistant cannot look into these statistics, because Home Assistant no longer has them: {statistics}\n\nOpen the options of Assistant History and remove them, or choose others."
+        }
+    }
+}
